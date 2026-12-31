@@ -46,7 +46,29 @@ section{padding:72px 0}
 footer{text-align:center;padding:35px 10px 55px;color:#946a7c;font-size:14px}
 .spark{position:fixed;pointer-events:none;z-index:9;animation:pop 1.2s forwards;font-size:20px}
 @keyframes pop{to{transform:translateY(-100px) rotate(35deg);opacity:0}}
-.gallery-photo{width:100%;height:220px;object-fit:cover;border-radius:5px;display:block;background:#f5e4eb}.memory .gallery-photo{height:190px}.audio-player{width:min(100%,460px);margin:18px auto 0;display:block}\n@media(max-width:650px){.grid{grid-template-columns:1fr}.memory{transform:none}.memory .photo{height:130px}.navin a{margin-left:8px}.navin{font-size:12px}}
+.gallery-photo{width:100%;aspect-ratio:4/5;height:auto;object-fit:cover;object-position:center;border-radius:5px;display:block;background:#f5e4eb}
+.memory .gallery-photo{height:auto;aspect-ratio:4/5}
+.audio-player{width:min(100%,460px);margin:18px auto 0;display:block}
+nav{scroll-margin-top:0}
+section[id]{scroll-margin-top:76px}
+.navin>div{display:flex;align-items:center;gap:clamp(7px,2vw,16px);overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.navin>div::-webkit-scrollbar{display:none}
+.navin a{margin:0;flex:0 0 auto}
+@media(max-width:650px){
+  .wrap{width:min(100% - 28px,520px)}
+  .navin{gap:12px;padding:12px 0;font-size:12px}
+  .navin>b{flex:0 0 76px;line-height:1.25}
+  .navin>div{flex:1;min-width:0;gap:13px;padding:2px 0}
+  section{padding:54px 0}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .memory{transform:none;padding:9px 9px 16px;min-width:0}
+  .memory .gallery-photo{aspect-ratio:4/5;height:auto;object-fit:cover}
+  .memory figcaption p{font-size:14px;line-height:1.35;margin:10px 0 0}
+  #memories .memory:last-child:nth-child(odd),#photos .memory:last-child:nth-child(odd){grid-column:1/-1;width:min(72%,260px);justify-self:center}
+  .hero{min-height:76svh;padding:58px 14px}
+  h1{font-size:clamp(48px,13vw,76px)}
+}
+@media(max-width:380px){.grid{gap:10px}.navin>b{flex-basis:65px}.navin>div{gap:10px}}
 
 #lockscreen{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:22px;background:linear-gradient(145deg,#fff1f5,#f4d8e8 55%,#e8def8)}
 .lockcard{width:min(420px,100%);padding:32px 25px;text-align:center;background:#fffaf7;border:1px solid #efcbd8;border-radius:24px;box-shadow:0 18px 55px #874d6929}
@@ -102,18 +124,18 @@ Happy New Year 2027! 💝</div><div class="signature">With warm wishes,<br>ST �
 <h2 class="section-title">Our Memories ♡</h2>
 <p class="lead">This little corner is waiting for beautiful memories. We'll fill it together soon. ✨</p>
 <div class="grid">
-  <figure class="memory" style="--r:-2deg"><img class="gallery-photo" src="memory1.jpg" alt="A memory together"><figcaption><p>Our little memory ♡</p></figcaption></figure>
-  <figure class="memory" style="--r:2deg"><img class="gallery-photo" src="memory2.jpg" alt="Another memory together"><figcaption><p>A moment to remember ✨</p></figcaption></figure>
-  <figure class="memory" style="--r:-1deg"><img class="gallery-photo" src="memory3.jpg" alt="A special memory"><figcaption><p>One for the memories 💗</p></figcaption></figure>
+  <figure class="memory" style="--r:-2deg"><img class="gallery-photo" src="memory1.jpg" alt="A memory together" loading="lazy"><figcaption><p>Our little memory ♡</p></figcaption></figure>
+  <figure class="memory" style="--r:2deg"><img class="gallery-photo" src="memory2.jpg" alt="Another memory together" loading="lazy"><figcaption><p>A moment to remember ✨</p></figcaption></figure>
+  <figure class="memory" style="--r:-1deg"><img class="gallery-photo" src="memory3.jpg" alt="A special memory" loading="lazy"><figcaption><p>One for the memories 💗</p></figcaption></figure>
 </div></div></section>
 
 <section id="photos"><div class="wrap">
 <h2 class="section-title">A few photos ♡</h2>
 <p class="lead">A little gallery, just for you.</p>
 <div class="grid">
-  <figure class="memory" style="--r:-2deg"><img class="gallery-photo" src="radhika1.jpg" alt="Radhika photo 1"><figcaption><p>♡</p></figcaption></figure>
-  <figure class="memory" style="--r:2deg"><img class="gallery-photo" src="radhika2.jpg" alt="Radhika photo 2"><figcaption><p>✨</p></figcaption></figure>
-  <figure class="memory" style="--r:-1deg"><img class="gallery-photo" src="radhika3.jpg" alt="Radhika photo 3"><figcaption><p>🌹</p></figcaption></figure>
+  <figure class="memory" style="--r:-2deg"><img class="gallery-photo" src="radhika1.jpg" alt="Radhika photo 1" loading="lazy"><figcaption><p>♡</p></figcaption></figure>
+  <figure class="memory" style="--r:2deg"><img class="gallery-photo" src="radhika2.jpg" alt="Radhika photo 2" loading="lazy"><figcaption><p>✨</p></figcaption></figure>
+  <figure class="memory" style="--r:-1deg"><img class="gallery-photo" src="radhika3.jpg" alt="Radhika photo 3" loading="lazy"><figcaption><p>🌹</p></figcaption></figure>
 </div></div></section>
 
 <section id="little-things"><div class="wrap">
